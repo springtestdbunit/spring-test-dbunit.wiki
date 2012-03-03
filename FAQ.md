@@ -1,6 +1,12 @@
 # Frequently Asked Questions
 
-## Is there an easy way to specify an database schema to use?
+## Is there an easy way to specify the Oracle database schema name to use?
+You will need to use a custom dbUnitDatabaseConnection bean if you want to specify a schema.  Something like:
+    <bean id="dbUnitDatabaseConnection" class="org.springframework.test.dbunit.bean.DatabaseDataSourceConnectionFactoryBean">
+        <property name="schema" ref="myschema"/>
+    </bean>
+
+This specified schema will be passed to the org.dbunit.database.DatabaseConnection constructor. (http://www.dbunit.org/apidocs/org/dbunit/database/DatabaseConnection.html#DatabaseConnection%28java.sql.Connection,%20java.lang.String%29)
 
 ## Is this project in a Maven repository?
 Not as yet, there is an open issue for this here https://github.com/philwebb/spring-test-dbunit/issues/8
