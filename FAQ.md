@@ -2,6 +2,7 @@
 
 ## Is there an easy way to specify the Oracle database schema name to use?
 You will need to use a custom dbUnitDatabaseConnection bean if you want to specify a schema.  Something like:
+
     <bean id="dbUnitDatabaseConnection" class="org.springframework.test.dbunit.bean.DatabaseDataSourceConnectionFactoryBean">
         <property name="schema" ref="myschema"/>
     </bean>
